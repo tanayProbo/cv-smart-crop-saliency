@@ -3,6 +3,7 @@
 ![OpenCV](https://img.shields.io/badge/OpenCV-4.8%2B-5C3EE8?logo=opencv&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-00C853?logo=github)](https://tanayprobo.github.io/cv-smart-crop-saliency/)
 
 > **Spectral-residual saliency detector that locates the visual focal point for smart auto-cropping.**
 
@@ -13,6 +14,13 @@ Category: **Document, Analysis & Utilities**
 - Fast FFT spectral-residual saliency map in pure NumPy
 - Highlights optimal 1:1 / 16:9 crop bounding box automatically
 - Side-by-side saliency heatmap corner preview
+
+
+## Live Web Deployment
+
+Run directly in your browser (webcam, image upload, or built-in animated demo — zero install):
+
+👉 **https://tanayprobo.github.io/cv-smart-crop-saliency/**
 
 ## Installation
 
