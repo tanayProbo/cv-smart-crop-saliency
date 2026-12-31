@@ -19,13 +19,18 @@ def _make_demo_frame(t: int, w: int = 640, h: int = 480) -> np.ndarray:
 
 
 def _open_source(args):
+    import os
     if args.demo:
         return None, None
     if args.input:
+        if not os.path.exists(args.input):
+            raise FileNotFoundError(f"Input path not found: {args.input}")
         img = cv2.imread(args.input)
         if img is not None:
             return None, img
         cap = cv2.VideoCapture(args.input)
+        if not cap.isOpened():
+            raise RuntimeError(f"Failed to open video input: {args.input}")
         return cap, None
     cap = cv2.VideoCapture(args.camera)
     return cap, None
@@ -112,8 +117,10 @@ def main():
         y0 = int(np.clip(cy - ch // 2, 0, h - ch))
         out = frame.copy()
         cv2.rectangle(out, (x0, y0), (x0 + cw, y0 + ch), (0, 255, 255), 3)
-        pip = cv2.applyColorMap(cv2.resize(sal, (150, 112)), cv2.COLORMAP_INFERNO)
-        out[12:124, w - 162:w - 12] = pip
+        pw, ph = min(150, max(40, w // 4)), min(112, max(30, h // 4))
+        pip = cv2.applyColorMap(cv2.resize(sal, (pw, ph)), cv2.COLORMAP_INFERNO)
+        if h > ph + 16 and w > pw + 16:
+            out[12:12 + ph, w - 12 - pw:w - 12] = pip
         cv2.putText(out, f"SMART CROP {'16:9' if state['wide'] else '1:1'}  [r] ratio",
                     (12, h - 14), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 255), 1, cv2.LINE_AA)
         return out
